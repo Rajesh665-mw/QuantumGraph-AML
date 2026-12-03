@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  @apply bg-ink text-text font-sans antialiased;
+  font-variant-numeric: tabular-nums;
+  background-image: radial-gradient(1100px 520px at 85% -10%, rgba(139,92,246,.13), transparent 60%),
+                    radial-gradient(900px 480px at -5% 105%, rgba(56,189,248,.09), transparent 60%);
+  background-attachment: fixed;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #243352; border-radius: 8px; border: 2px solid #0A1020; }
+:focus-visible { outline: 2px solid #38BDF8; outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-panel/80 backdrop-blur-sm; }
+  .input { @apply h-9 w-full rounded-lg border border-line bg-ink/70 px-3 text-sm text-text placeholder:text-faint focus:border-sky focus:outline-none; }
+  .btn { @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line bg-raised px-3.5 text-sm font-medium text-text transition-colors hover:border-sky/60 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply border-transparent bg-sky text-ink hover:bg-sky/90 hover:border-transparent; }
+  .th { @apply whitespace-nowrap px-3 py-2.5 text-left text-xs font-medium text-muted; }
+  .td { @apply whitespace-nowrap px-3 py-2.5 text-sm; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* React Flow dark tweaks */
+.react-flow { background: transparent; }
+.react-flow__controls { @apply overflow-hidden rounded-lg border border-line; box-shadow: none; }
+.react-flow__controls-button { background: #15203A; border-bottom: 1px solid #1F2C48; fill: #E6ECF8; }
+.react-flow__controls-button:hover { background: #1c2a4a; }
+.react-flow__attribution { display: none; }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.edge-susp { stroke-dasharray: 6 6; animation: flow 1.4s linear infinite; }

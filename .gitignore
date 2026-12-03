@@ -1,0 +1,62 @@
+# Environments & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Python & virtual environments
+backend/.venv/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Large raw datasets, archives & generated datasets
+datasets/ibm_aml/*.csv
+datasets/ibm_aml/*.txt
+datasets/placeholder/*.csv
+*.zip
+*.tar.gz
+*.gz
+*.parquet
+
+# Generated runtime artifacts, model checkpoints & local databases
+backend/artifacts/
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.h5
+*.onnx
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs, temporary files, IDE & OS metadata
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
